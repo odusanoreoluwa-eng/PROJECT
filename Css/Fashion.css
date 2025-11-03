@@ -1,0 +1,882 @@
+body, html { 
+  padding: 0;
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  background-color: #fffdfb;
+
+}
+  
+/* HEADER */
+header.Topper {
+  background-color: #fef6f0; 
+  padding: 10px 0px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+
+.PageTopper {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    position: relative;
+    font-size: 14px;
+    background-color:#bfa97f;
+    border-bottom: solid 2px #a89774;
+
+}
+.PageTopper b{
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    color: whitesmoke;
+    margin-top: 5px;
+}
+/* Overlay background */
+.Overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.6);
+  z-index: 998; 
+  justify-content: center;
+  align-items: center;
+  transition: opacity 0.3s ease;
+  opacity: 0;
+}
+
+/* Show overlay */
+.Overlay.active {
+  display: flex;
+  opacity: 1;
+}
+/* Popup box */
+.Popup {
+  background: #fff;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+  padding: 30px;
+  width: 380px;
+  border-radius: 15px;
+  transform: scale(0.9);
+  transition: transform 0.3s ease;
+  position: relative;
+  font-family: "Poppins", sans-serif;
+}
+.Popup .close-btn { position: absolute; top: 10px; right: 10px; /* 👈 fixed */ width: 25px; height: 25px; background: #888; color: #fff; text-align: center; font-size: 20px; line-height: 25px; border-radius: 50%; cursor: pointer; }
+/* Title */
+.Popup .formSide h1 {
+  text-align: center;
+  color: #333;
+  margin-bottom: 20px;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+/* Labels */
+.Popup .formSide label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #444;
+  margin-bottom: 6px;
+  display: block;
+}
+
+/* Inputs */
+.Popup .formSide input[type="text"],
+.Popup .formSide input[type="password"] {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  outline: none;
+  font-size: 15px;
+  margin-bottom: 15px;
+  transition: border 0.2s;
+}
+.Popup .formSide input:focus {
+  border: 1px solid #bfa97f;
+  box-shadow: 0 0 5px rgba(191, 169, 127, 0.4);
+}
+
+/* Checkbox */
+.Popup .formSide input[type="checkbox"] {
+  margin-right: 6px;
+}
+.Popup .formSide label[for="remember-me"] {
+  font-weight: normal;
+  font-size: 13px;
+  color: #555;
+}
+
+/* Button */
+.Popup .formSide button {
+  border: none;
+  background: #bfa97f;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  padding: 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  width: 100%;
+}
+.Popup .formSide button:hover {
+  background: #a68d65;
+}
+
+/* Forgot password */
+.Popup .formSide a {
+  display: block;
+  text-align: right;
+  font-size: 14px;
+  color: #1a79ca;
+  text-decoration: none;
+  font-weight: 500;
+  margin-top: 8px;
+}
+.Popup .formSide a:hover {
+  text-decoration: underline;
+}
+
+.LogoEdit h1 {
+  font-size: 32px;
+  font-weight: 700;
+  color: #8b5e83; 
+  margin: 0;
+}
+
+.LogoEdit span {
+  color: #c08497;
+}
+
+
+.InnerTopper {
+  max-width: 1100px;
+  padding: 0 24px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+ 
+}
+
+nav .navigation {
+  list-style: none;
+  display: flex;
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+}
+
+nav .navigation li a {
+  text-decoration: none;
+  color: #333333;
+  font-size: 16px;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+nav .navigation li a:hover {
+  color: #d4a373; 
+}
+
+.PageTopper button {
+  border: 2px solid #bfa97f;
+  color: #bfa97f;
+  font-weight: 600;
+  padding: 6px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.PageTopper button:hover {
+  background-color: #d6b55d;
+  color: white;
+  padding: 6px 20px;
+}
+
+.Dropdowns {
+    display: flex;
+    justify-content: center;
+    color:#222;
+    gap: 20px;
+   list-style: none;
+}
+
+.Dropdowns button{
+    background-color: transparent;
+    padding: 4px 12px;
+    border-style: none;
+}
+
+.Dropdowns button:hover{
+    color: #bfa97f;
+    transition: all 0.7s ease;
+    
+}
+
+.Dropdowns a{
+    text-decoration: none;
+    font-weight: 300;
+    color: inherit;
+}
+
+.FMen {
+  position: relative;
+}
+
+/* Dropdown container */
+.dropdown-menu_M {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  translate: -35%;
+  border: #222 solid 3px;
+  background-color: #fffdfb;
+  padding: 20px;
+  z-index: 10;
+  width: 80vw;
+  max-width: 1000px;
+  box-sizing: border-box;
+  border: 1px solid #ddd;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.FMen:hover .dropdown-menu_M {
+  display: flex; 
+  justify-content: space-between;
+  gap: 20px; 
+} 
+
+/* Table styling */
+.menu-tableM {
+  flex: 1;
+}
+
+.menu-tableM table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.menu-tableM th {
+  border-bottom: 1px solid rgb(81, 92, 92);
+  font-size: small;
+  text-align: left;
+  padding-bottom: 5px;
+}
+
+.menu-tableM td {
+  padding: 6px 0;
+}
+
+.menu-tableM td a {
+  text-decoration: none;
+  color: #222;
+  font-size: smaller;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s ease-in, color 0.2s ease-in;
+}
+
+.menu-tableM td a:hover {
+  border-bottom-color: #222;
+  color: #000;
+}
+
+/* Image showcase: side by side, portrait style */
+.displayM {
+  display: flex;       /* 👈 side-by-side */
+  gap: 10px;
+  background-color: transparent;
+}
+
+.display-viewM {
+  width: 220px;   
+  height: 350px;  
+  flex-shrink: 0; /* don’t shrink */
+}
+
+.display-viewM img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.FWomen {
+  position: relative;
+}
+
+/* Dropdown container */
+.dropdown-menu_W {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translate(-50%, -10px); /* hidden: slightly above */
+  background-color: #fffdfb;
+  padding: 20px;
+  z-index: 10;
+  width: 80vw;
+  max-width: 1000px;
+  box-sizing: border-box;
+  border: 1px solid #ddd;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+
+  /* Animation setup */
+  opacity: 0;
+  visibility: hidden;
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  transition: opacity 0.4s ease, transform 0.4s ease, visibility 0.4s ease;
+}
+
+.FWomen:hover .dropdown-menu_W {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0); /* visible: slide into place */
+}
+
+/* Table styling */
+.menu-tableW {
+  flex: 1;
+}
+
+.menu-tableW table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.menu-tableW th {
+  border-bottom: 1px solid rgb(81, 92, 92);
+  font-size: small;
+  text-align: left;
+  padding-bottom: 5px;
+}
+
+.menu-tableW td {
+  padding: 6px 0;
+}
+
+.menu-tableW td a {
+  text-decoration: none;
+  color: #222;
+  font-size: smaller;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s ease-in, color 0.2s ease-in;
+}
+
+.menu-tableW td a:hover {
+  border-bottom-color: #222;
+  color: #000;
+}
+
+/* Image showcase */
+.displayW {
+  flex: 1;
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+.display-viewW {
+  width: 220px; 
+  height: 350px;  
+  flex-shrink: 0; 
+}
+
+.display-viewW img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 6px;
+  transition: transform 0.3s ease;
+}
+
+.display-viewW img:hover {
+  transform: scale(1.05);
+}
+
+.FChild {
+  position: relative;
+}
+
+/* Dropdown container */
+.dropdown-menu_C {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translate(-50%, -10px); /* hidden: slightly above */
+  background-color: #fffdfb;
+  padding: 20px;
+  z-index: 10;
+  width: 80vw;
+  max-width: 1000px;
+  box-sizing: border-box;
+  border: 1px solid #ddd;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+
+  /* Animation setup */
+  opacity: 0;
+  visibility: hidden;
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  transition: opacity 0.4s ease, transform 0.4s ease, visibility 0.4s ease;
+}
+
+.FChild:hover .dropdown-menu_C {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0); /* visible: slide into place */
+}
+
+/* Table styling */
+.menu-tableC {
+  flex: 1;
+}
+
+.menu-tableC table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.menu-tableC th {
+  border-bottom: 1px solid rgb(81, 92, 92);
+  font-size: small;
+  text-align: left;
+  padding-bottom: 5px;
+}
+
+.menu-tableC td {
+  padding: 6px 0;
+}
+
+.menu-tableC td a {
+  text-decoration: none;
+  color: #222;
+  font-size: smaller;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s ease-in, color 0.2s ease-in;
+}
+
+.menu-tableC td a:hover {
+  border-bottom-color: #222;
+  color: #000;
+}
+
+/* Image showcase */
+.displayC {
+  flex: 1;
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+.display-viewC {
+  width: 220px; 
+  height: 350px;  
+  flex-shrink: 0; 
+}
+
+.display-viewC img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 6px;
+  transition: transform 0.3s ease;
+}
+
+.display-viewC img:hover {
+  transform: scale(1.05);
+}
+
+.FAccess {
+  position: relative;
+}
+
+/* Dropdown container */
+.dropdown-menu_A {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 40%;
+  translate: -60%;
+  border: #222 solid 3px;
+  background-color: #fffdfb;
+  padding: 20px;
+  z-index: 10;
+  width: 80vw;
+  max-width: 1000px;
+  box-sizing: border-box;
+  border: 1px solid #ddd;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.FAccess:hover .dropdown-menu_A {
+  display: flex; 
+  justify-content: space-between;
+  gap: 20px; 
+} 
+
+
+.menu-tableA {
+  flex: 1;
+}
+
+.menu-tableA table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.menu-tableA th {
+  border-bottom: 1px solid rgb(81, 92, 92);
+  font-size: small;
+  text-align: left;
+  padding-bottom: 5px;
+}
+
+.menu-tableA td {
+  padding: 6px 0;
+}
+
+.menu-tableA td a {
+  text-decoration: none;
+  color: #222;
+  font-size: smaller;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s ease-in, color 0.2s ease-in;
+}
+
+.menu-tableA td a:hover {
+  border-bottom-color: #222;
+  color: #000;
+}
+
+
+.displayA {
+  display: grid;       
+  gap: 5px;
+  background-color: transparent;
+}
+
+.display-viewA {
+  width: 400px; 
+  height: 180px;  
+  flex-shrink: 0; 
+}
+
+.display-viewA img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.Trend_container {
+  display: flex;
+  position: relative;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  gap: 30px; 
+}
+
+.Trending {
+  height: 350px;
+  width: 300px;
+  position: absolute;
+  overflow: hidden;
+  border: solid black;
+  flex: 1 1 250px; /* makes them responsive */
+  max-width: 300px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.Trending a {
+  display: block;
+  width: 100%;
+  height: 100%;
+  text-decoration: none;
+  color: inherit;
+}
+.Trending img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* keeps ratio, crops if needed */
+  display: block; /* removes extra inline spacing */
+}
+
+.Trending a img {
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.Trending:hover a img {
+  transform: scale(1.05) rotate(1.5deg);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+.Trend1 {
+  top: 0;
+  
+  border: #fef6f0 solid 2px;
+  z-index: 5;
+}
+
+/* Increased gap from center */
+.Trend2 {
+  top: 60px;
+  left: calc(50% - 175px - 150px); /* was 20px gap, now 150px */
+  border: #fef6f0 solid 2px;
+  z-index: 4;
+}
+
+.Trend3 {
+  top: 60px;
+  right: calc(50% - 175px - 150px);
+  border: #fef6f0 solid 2px;
+  z-index: 3;
+}
+
+.Trend4 {
+  top: 120px;
+  left: calc(50% - 175px - 280px); /* was 230px, now 280px */
+  border: #fef6f0 solid 2px;
+  z-index: 2;
+}
+
+.Trend5 {
+  top: 120px;
+  right: calc(50% - 175px - 280px);
+  border: #fef6f0 solid 2px;
+  z-index: 1;
+}
+
+
+
+.desc {
+  font-family: 'Playfair Display', serif;
+  position: absolute;
+  bottom: 10px;
+  left: 0;
+  width: 100%;
+  background: rgba(0,0,0,0.5);
+  color: #fff;
+  padding: 8px;
+  text-align: center;
+  font-size: 1.1em;
+
+ opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  pointer-events: none; /* prevent clicking when hidden */
+}
+
+.Trending:hover .desc {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+  
+}
+
+.Trending:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+  z-index: 10;
+}
+
+.trend-text {
+  text-align: center;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3em;
+  margin-top: 20px;
+  color: #333;
+}
+
+.trend-text p {
+  margin-top: 400px;
+}
+
+.Collection-container{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  padding: 20px;
+  gap: 30px;
+  
+}
+
+.collection-card{
+  position: relative;
+  overflow: hidden; 
+  height: 350px;
+  border: 4px solid #fef6f0;
+  border-radius: 20px;
+}
+
+.collection-card img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.collection-card:hover img {
+  transform: scale(1.05);
+}
+
+.overlay{
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  color: white;
+  font-size: 18px;
+  font-weight: bold;
+  font-family: 'Playfair Display', serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.collection-card:hover .overlay{
+  opacity: 1;
+}
+
+.collection-card a{
+  position: absolute;
+  bottom: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+
+}
+.collection-card button{
+  padding: 10px 15px;
+  border-radius: 10px;
+  background: #d6b55d;
+  font-weight: bold;
+  border: none;
+  transition:  0.3s ease-in;
+  cursor: pointer;
+}
+.collection-card button:hover {
+  background: orange;
+  color: white;
+}
+
+.SideText {
+  width: 100%;
+  padding: 20px 40px;
+  font-family: 'Playfair Display', serif;
+  margin: 60px 0;
+  text-align: left;
+}
+
+/* Start with teaser (about 40% visible) */
+.SideText .quote {
+  font-size: 1.6rem;
+  font-weight: 500;
+  color: #222;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: inline-block;
+  width: 80%; /* teaser part */
+}
+
+/* On hover → type out the rest quickly */
+.SideText:hover .quote {
+  cursor: pointer;
+  border-right: 2px solid #222;
+  animation: typing 2.5s steps(60, end) forwards, blink 0.9s step-end infinite;
+}
+
+/* typing animation expands width to full */
+@keyframes typing {
+  from { width: 60%; }
+  to { width: 240%; }
+}
+
+/* cursor blink */
+@keyframes blink {
+  from, to { border-color: transparent; }
+  50% { border-color: #222; }
+}
+
+.SideText .author {
+  font-size: 1rem;
+  color: #666;
+  margin-top: 10px;
+  font-style: italic;
+  display: block;
+}
+
+
+
+
+.join-us {
+  background: #f8f8f8;
+  text-align: center;
+  padding: 30px 20px;
+}
+
+.join-us h2 {
+  font-size: 24px;
+  margin-bottom: 10px;
+}
+
+.join-us p {
+  color: #c08497;
+  margin-bottom: 15px;
+}
+
+.join-us form {
+  display: inline-flex;
+  gap: 10px;
+}
+
+.join-us input[type="email"] {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  min-width: 250px;
+}
+
+.join-us button {
+  background: #bfa97f;
+  border: none;
+  padding: 10px 20px;
+  font-weight: bold;
+  border-radius: 4px;
+  cursor: pointer;
+  transition:  0.3s ease;
+}
+
+.join-us button:hover {
+  background: orange;
+}
+
+.site-footer {
+  background: #222;
+  color: white;
+  text-align: center;
+  padding: 15px 10px;
+  font-size: 14px;
+}
+
+.site-footer a {
+  color: gold;
+  text-decoration: none;
+}
+
+.site-footer a:hover {
+  text-decoration: underline;
+}
+
+

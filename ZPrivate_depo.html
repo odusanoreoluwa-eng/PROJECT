@@ -1,0 +1,38 @@
+ /*calling the main header*/
+ <div id="header"></div>
+  <script>
+    fetch("Fashion.html")
+      .then(res => res.text())
+      .then(data => {
+        document.getElementById("header").innerHTML = data;
+      });
+  </script>
+
+<header class="Topper">
+    <div class="sideTopper">
+         <button><a href="#">Sign Up</a></button>
+         <button><a href="#">Sign In</a></button>
+    </div> 
+    <div class="InnerTopper">
+        <div class="LogoEdit">
+            <h1>Hi<span>Fashion</span></h1>
+        </div>
+
+        <nav>
+            <ul class="navigation">
+                <li><a href="Fashion.html">Home</a></li>
+                <li><a href="Shop.html">Shop</a></li>
+                <li><a href="Services.html">Services</a></li>
+                <li><a href="Custom_order.html">Custom Order</a></li>
+                <li><a href="OurStory.html">Our Story</a></li>
+                <li><a href="AboutUs.html">About Us</a></li>
+               
+            </ul>
+        </nav>
+    </div>
+    
+     
+</header>
+
+    
+   
